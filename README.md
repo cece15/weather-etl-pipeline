@@ -1,13 +1,5 @@
 # Weather Data ETL Pipeline
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)
-![Google BigQuery](https://img.shields.io/badge/Google%20BigQuery-4285F4?style=flat&logo=googlebigquery&logoColor=white)
-![GCP](https://img.shields.io/badge/Google%20Cloud-4285F4?style=flat&logo=googlecloud&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white)
-![Looker Studio](https://img.shields.io/badge/Looker%20Studio-4285F4?style=flat&logo=looker&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-150458?style=flat&logo=pandas&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat)
-
 An ETL pipeline for ten years of hourly weather readings from Szeged, Hungary (2006–2016). It cleans the data, adds time-of-day features, loads the result into a local SQLite database and Google BigQuery, and feeds a Looker Studio dashboard.
 
 ---
@@ -24,10 +16,10 @@ An ETL pipeline for ten years of hourly weather readings from Szeged, Hungary (2
 > [View Live Looker Studio Dashboard](https://lookerstudio.google.com/reporting/7f2762fb-3187-4767-ad7e-ee9708269c04)
 
 **4-page interactive dashboard built on BigQuery:**
-- **Page 1 — Overview:** 10-year temperature trend + KPI scorecards
-- **Page 2 — Temperature Analysis:** Avg temp by Part of Day & Weekday  
-- **Page 3 — Weather Factors:** Monthly humidity & wind speed trends
-- **Page 4 — Heatmap:** Avg temperature across Part of Day × Weekday
+- **Page 1: Overview:** 10-year temperature trend + KPI scorecards
+- **Page 2: Temperature Analysis:** Avg temp by Part of Day & Weekday  
+- **Page 3: Weather Factors:** Monthly humidity & wind speed trends
+- **Page 4: Heatmap:** Avg temperature across Part of Day × Weekday
 
 ---
 
@@ -38,24 +30,24 @@ An ETL pipeline for ten years of hourly weather readings from Szeged, Hungary (2
 │                 │     │                          │     │                        │
 │   CSV Source    │────▶│     TRANSFORMATION       │────▶│      DATA LOADING      │
 │  (96K+ records) │     │                          │     │                        │
-│                 │     │  ✦ Deduplication         │     │  ✦ SQLite (local)      │
-└─────────────────┘     │  ✦ Null handling         │     │  ✦ Google BigQuery     │
-                        │  ✦ Datetime normalization│     │     (GCP cloud)        │
-                        │  ✦ Temp rounding         │     │                        │
-                        │  ✦ Feature engineering   │     └──────────┬─────────────┘
+│                 │     │  - Deduplication         │     │  - SQLite (local)      │
+└─────────────────┘     │  - Null handling         │     │  - Google BigQuery     │
+                        │  - Datetime normalization│     │     (GCP cloud)        │
+                        │  - Temp rounding         │     │                        │
+                        │  - Feature engineering   │     └──────────┬─────────────┘
                         │    (Part of Day,          │                │
                         │     Weekday, Hour)        │                ▼
-                        │  ✦ BigQuery schema        │     ┌────────────────────────┐
+                        │  - BigQuery schema        │     ┌────────────────────────┐
                         │    sanitization (regex)   │     │   VERIFICATION         │
-                        └──────────────────────────┘     │  ✦ Row count checks    │
-                                                          │  ✦ Query validation    │
+                        └──────────────────────────┘     │  - Row count checks    │
+                                                          │  - Query validation    │
                                                           └──────────┬─────────────┘
                                                                      │
                                                                      ▼
                                                           ┌────────────────────────┐
                                                           │  VISUALIZATION         │
-                                                          │  ✦ Looker Studio       │
-                                                          │  ✦ Matplotlib charts   │
+                                                          │  - Looker Studio       │
+                                                          │  - Matplotlib charts   │
                                                           └────────────────────────┘
 ```
 
@@ -63,13 +55,13 @@ An ETL pipeline for ten years of hourly weather readings from Szeged, Hungary (2
 
 ## Key Features
 
-- **Two load targets** — the cleaned data goes to a local SQLite database and to Google BigQuery
-- **Modular version** — the final notebook cell rewrites each ETL phase as its own function, run by `run_pipeline()`
-- **BigQuery schema compatibility** — regex-based column sanitization handles special characters, spaces, and reserved keywords
-- **Structured logging** — INFO / WARNING / ERROR levels written to both console and `etl_pipeline.log`
-- **Error handling** — try/except blocks at each stage, with row-count checks and table existence checks
-- **Feature engineering** — derives `Part of Day`, `Weekday`, and `Hour` from raw timestamps
-- **Cloud authentication** — secure GCP OAuth via Google Colab's built-in auth flow
+- **Two load targets**: the cleaned data goes to a local SQLite database and to Google BigQuery
+- **Modular version**: the final notebook cell rewrites each ETL phase as its own function, run by `run_pipeline()`
+- **BigQuery schema compatibility**: regex-based column sanitization handles special characters, spaces, and reserved keywords
+- **Structured logging**: INFO / WARNING / ERROR levels written to both console and `etl_pipeline.log`
+- **Error handling**: try/except blocks at each stage, with row-count checks and table existence checks
+- **Feature engineering**: derives `Part of Day`, `Weekday`, and `Hour` from raw timestamps
+- **Cloud authentication**: secure GCP OAuth via Google Colab's built-in auth flow
 
 ---
 
@@ -91,7 +83,7 @@ as `weatherHistory1.csv` and upload it to the notebook's working directory befor
 
 ## Data Schema
 
-**Source:** `weatherHistory1.csv` — historical weather readings with:
+**Source:** `weatherHistory1.csv`: historical weather readings with:
 
 | Field | Type | Description |
 |---|---|---|
@@ -202,7 +194,5 @@ until it is refreshed with the corrected data.
 
 ## Author
 
-**Cynthia Mutua** — MS Data Science & Analytics, Grand Valley State University
+**Cynthia Mutua**: MS Data Science & Analytics, Grand Valley State University
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin)](https://linkedin.com/in/cynthia-mutua)
-[![GitHub](https://img.shields.io/badge/GitHub-cece15-181717?style=flat&logo=github)](https://github.com/cece15)
